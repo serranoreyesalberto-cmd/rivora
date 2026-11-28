@@ -110,10 +110,10 @@ CREATE TABLE incidencias_partido (
 -- ==========================================
 
 INSERT INTO usuarios (nombre, apellidos, email, password, rol, telefono) VALUES
-('Alberto', 'Serrano Reyes', 'admin@rivora.es', '$2y$10$Lx3BlMVxy/UGbpQ5lcuik.15yhCSQVwsNg2pp9UVIc9Pt/PMaLlSS', 'ADMIN', '600111222'),
-('Carlos', 'Gómez Martín', 'delegado1@rivora.es', '$2y$10$Lx3BlMVxy/UGbpQ5lcuik.15yhCSQVwsNg2pp9UVIc9Pt/PMaLlSS', 'DELEGADO', '600333444'),
-('Ana', 'Martínez López', 'delegado2@rivora.es', '$2y$10$Lx3BlMVxy/UGbpQ5lcuik.15yhCSQVwsNg2pp9UVIc9Pt/PMaLlSS', 'DELEGADO', '600555666'),
-('Javier', 'Ruiz Sánchez', 'arbitro@rivora.es', '$2y$10$Lx3BlMVxy/UGbpQ5lcuik.15yhCSQVwsNg2pp9UVIc9Pt/PMaLlSS', 'ARBITRO', '600777888');
+('Alberto', 'Serrano Reyes', 'admin@rivora.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'ADMIN', '600111222'),
+('Carlos', 'Gómez Martín', 'delegado1@rivora.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'DELEGADO', '600333444'),
+('Ana', 'Martínez López', 'delegado2@rivora.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'DELEGADO', '600555666'),
+('Javier', 'Ruiz Sánchez', 'arbitro@rivora.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'ARBITRO', '600777888');
 
 INSERT INTO torneos (nombre, temporada, fecha_inicio, fecha_fin, estado, id_admin) VALUES
 ('Liga Local Fútbol 7 Arganda', '2026/2027', '2026-10-01', '2027-05-30', 'EN_CURSO', 1);
