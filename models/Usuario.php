@@ -14,6 +14,12 @@
             $stmt->execute([':email' => $email]);
             return $stmt->fetch();
         }
+
+        public function obtenerArbitros() {
+            $sql = "SELECT id_usuario, nombre, apellidos FROM usuarios WHERE rol = 'ARBITRO' ORDER BY nombre ASC";
+            $stmt = $this->db->query($sql);
+            return $stmt->fetchAll();
+        }
     
 
     public function crear($nombre, $apellidos, $email, $password, $telefono, $rol = 'DELEGADO') {

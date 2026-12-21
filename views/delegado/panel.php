@@ -127,8 +127,9 @@ $coloresEstado = [
 
     <!-- Próximos partidos -->
     <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
             <h2 class="h5 mb-0">Próximos partidos</h2>
+            <a href="/rivora/views/partidos/index.php" class="btn btn-sm btn-outline-light">Ver todos</a>
         </div>
         <div class="card-body p-0">
             <?php if (empty($partidos)): ?>

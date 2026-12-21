@@ -28,6 +28,12 @@ class Equipo {
         return $stmt->fetch();
     }
 
+    public function obtenerAprobados() {
+        $sql = "SELECT * FROM equipos WHERE estado_inscripcion = 'APROBADO' ORDER BY nombre_equipo ASC";
+        $stmt = $this->db->query($sql);
+        return $stmt->fetchAll();
+    }
+
     public function crear($nombre_equipo, $color_equipacion, $telefono_contacto_alt, $id_torneo, $id_delegado, $estado_inscripcion, $escudo_url = null) {
         $sql = "INSERT INTO equipos (nombre_equipo, color_equipacion, telefono_contacto_alt, id_torneo, id_delegado, estado_inscripcion, escudo_url) VALUES (:nombre, :color, :telefono, :torneo, :delegado, :estado, :escudo)";
         $stmt = $this->db->prepare($sql);
