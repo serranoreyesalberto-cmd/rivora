@@ -21,6 +21,13 @@ class Equipo {
         return $stmt->fetch();
     }
 
+    public function obtenerPorDelegado($id_delegado) {
+        $sql = "SELECT * FROM equipos WHERE id_delegado = :id LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id_delegado]);
+        return $stmt->fetch();
+    }
+
     public function crear($nombre_equipo, $color_equipacion, $telefono_contacto_alt, $id_torneo, $id_delegado, $estado_inscripcion, $escudo_url = null) {
         $sql = "INSERT INTO equipos (nombre_equipo, color_equipacion, telefono_contacto_alt, id_torneo, id_delegado, estado_inscripcion, escudo_url) VALUES (:nombre, :color, :telefono, :torneo, :delegado, :estado, :escudo)";
         $stmt = $this->db->prepare($sql);
