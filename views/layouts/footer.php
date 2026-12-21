@@ -1,8 +1,9 @@
-</main>
+    </main>
 
-    <footer class="bg-dark text-white text-center py-3 mt-5">
+    <footer class="rivora-footer text-white text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0">&copy; 2026 RIVORA - Gestión de ligas locales</p>
+            <p class="mb-1 fw-semibold rivora-footer-tagline">RIVORA · La nueva forma de vivir tu liga</p>
+            <p class="mb-0 small text-white-50">&copy; 2026 RIVORA - Gestión de ligas locales</p>
         </div>
     </footer>
 

@@ -1,0 +1,421 @@
+/* =========================================================
+   RIVORA - Identidad visual corporativa
+   "La nueva forma de vivir tu liga"
+   ========================================================= */
+
+:root {
+    --rivora-navy-dark: #071324;
+    --rivora-navy: #0B1D36;
+    --rivora-lime: #8CE600;
+    --rivora-white: #FFFFFF;
+    --rivora-bg-light: #F4F6F9;
+
+    --rivora-lime-hover: #7ACC00;
+    --rivora-lime-active: #6FBB00;
+    --rivora-text: #1B2735;
+    --rivora-radius: 14px;
+    --rivora-shadow: 0 8px 24px rgba(7, 19, 36, 0.07);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--rivora-bg-light) !important;
+    color: var(--rivora-text);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.bg-light {
+    background-color: var(--rivora-bg-light) !important;
+}
+
+.bg-dark {
+    background-color: var(--rivora-navy-dark) !important;
+}
+
+/* Tipografia: titulares y marcadores */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-family: 'Barlow Condensed', 'Montserrat', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--rivora-navy-dark);
+}
+
+/* Titulares sobre fondos oscuros */
+.card-header.bg-dark h1, .card-header.bg-dark h2, .card-header.bg-dark h3,
+.card-header.bg-dark h4, .card-header.bg-dark h5, .card-header.bg-dark h6,
+.card-header.bg-primary h1, .card-header.bg-primary h2, .card-header.bg-primary h3,
+.card-header.bg-primary h4, .card-header.bg-primary h5, .card-header.bg-primary h6 {
+    color: var(--rivora-white);
+}
+
+/* =========================================================
+   Navbar fija
+   ========================================================= */
+.rivora-navbar {
+    background: linear-gradient(90deg, var(--rivora-navy-dark) 0%, var(--rivora-navy) 100%);
+    border-bottom: 3px solid var(--rivora-lime);
+    box-shadow: 0 6px 18px rgba(7, 19, 36, 0.22);
+    z-index: 1030;
+}
+
+.rivora-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    letter-spacing: 0.08em;
+    color: var(--rivora-white) !important;
+}
+
+.rivora-brand-logo {
+    height: 40px;
+    width: auto;
+    max-width: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: var(--rivora-navy-dark);
+}
+
+.rivora-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0.75rem;
+    transition: color 0.18s ease;
+}
+
+.rivora-navbar .nav-link:hover,
+.rivora-navbar .nav-link:focus {
+    color: var(--rivora-lime);
+}
+
+.rivora-navbar .nav-link.active {
+    color: var(--rivora-lime) !important;
+    font-weight: 700;
+}
+
+.rivora-navbar .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--rivora-lime);
+}
+
+.rivora-navbar .navbar-text {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.rivora-navbar .navbar-toggler {
+    border-color: rgba(140, 230, 0, 0.6);
+}
+
+.rivora-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(140, 230, 0, 0.25);
+}
+
+.rivora-role-link {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 600;
+}
+
+/* =========================================================
+   Botones corporativos
+   ========================================================= */
+.btn {
+    border-radius: 0.6rem;
+}
+
+.btn-rivora {
+    --bs-btn-color: var(--rivora-navy-dark);
+    --bs-btn-bg: var(--rivora-lime);
+    --bs-btn-border-color: var(--rivora-lime);
+    --bs-btn-hover-color: var(--rivora-navy-dark);
+    --bs-btn-hover-bg: var(--rivora-lime-hover);
+    --bs-btn-hover-border-color: var(--rivora-lime-hover);
+    --bs-btn-focus-shadow-rgb: 140, 230, 0;
+    --bs-btn-active-color: var(--rivora-navy-dark);
+    --bs-btn-active-bg: var(--rivora-lime-active);
+    --bs-btn-active-border-color: var(--rivora-lime-active);
+    --bs-btn-disabled-color: var(--rivora-navy-dark);
+    --bs-btn-disabled-bg: #B9F27A;
+    --bs-btn-disabled-border-color: #B9F27A;
+    font-weight: 700;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--rivora-navy-dark);
+    --bs-btn-bg: var(--rivora-lime);
+    --bs-btn-border-color: var(--rivora-lime);
+    --bs-btn-hover-color: var(--rivora-navy-dark);
+    --bs-btn-hover-bg: var(--rivora-lime-hover);
+    --bs-btn-hover-border-color: var(--rivora-lime-hover);
+    --bs-btn-focus-shadow-rgb: 140, 230, 0;
+    --bs-btn-active-color: var(--rivora-navy-dark);
+    --bs-btn-active-bg: var(--rivora-lime-active);
+    --bs-btn-active-border-color: var(--rivora-lime-active);
+    --bs-btn-disabled-color: var(--rivora-navy-dark);
+    --bs-btn-disabled-bg: #B9F27A;
+    --bs-btn-disabled-border-color: #B9F27A;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--rivora-navy);
+    --bs-btn-border-color: var(--rivora-navy);
+    --bs-btn-hover-color: var(--rivora-navy-dark);
+    --bs-btn-hover-bg: var(--rivora-lime);
+    --bs-btn-hover-border-color: var(--rivora-lime);
+    --bs-btn-focus-shadow-rgb: 140, 230, 0;
+    --bs-btn-active-color: var(--rivora-navy-dark);
+    --bs-btn-active-bg: var(--rivora-lime);
+    --bs-btn-active-border-color: var(--rivora-lime);
+    font-weight: 600;
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--rivora-navy-dark);
+    --bs-btn-border-color: var(--rivora-navy-dark);
+    --bs-btn-hover-bg: var(--rivora-navy);
+    --bs-btn-hover-border-color: var(--rivora-navy);
+    --bs-btn-active-bg: var(--rivora-navy);
+    --bs-btn-active-border-color: var(--rivora-navy);
+}
+
+.btn-link {
+    --bs-btn-color: var(--rivora-navy);
+    --bs-btn-hover-color: #4C7A00;
+}
+
+/* =========================================================
+   Tarjetas, tablas y formularios
+   ========================================================= */
+.card {
+    background-color: var(--rivora-white);
+    border: 1px solid rgba(7, 19, 36, 0.06);
+    border-radius: var(--rivora-radius);
+    box-shadow: var(--rivora-shadow);
+}
+
+.card.shadow-sm {
+    box-shadow: var(--rivora-shadow) !important;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(7, 19, 36, 0.06);
+}
+
+.card-header.bg-dark {
+    background-color: var(--rivora-navy-dark) !important;
+    border-bottom: 3px solid var(--rivora-lime);
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(90deg, var(--rivora-navy-dark) 0%, var(--rivora-navy) 100%) !important;
+    border-bottom: 3px solid var(--rivora-lime);
+}
+
+.table {
+    --bs-table-bg: var(--rivora-white);
+}
+
+.table thead th {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    letter-spacing: 0.04em;
+    font-size: 1rem;
+}
+
+.table-dark {
+    --bs-table-bg: var(--rivora-navy-dark);
+    --bs-table-color: var(--rivora-white);
+    --bs-table-border-color: var(--rivora-navy);
+    --bs-table-striped-bg: var(--rivora-navy);
+    --bs-table-striped-color: var(--rivora-white);
+    --bs-table-active-bg: var(--rivora-navy);
+    --bs-table-active-color: var(--rivora-white);
+    --bs-table-hover-bg: var(--rivora-navy);
+    --bs-table-hover-color: var(--rivora-white);
+}
+
+.table thead.table-dark th {
+    background-color: var(--rivora-navy-dark);
+    color: var(--rivora-white);
+    border-color: var(--rivora-navy-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rivora-lime);
+    box-shadow: 0 0 0 0.2rem rgba(140, 230, 0, 0.22);
+}
+
+.progress {
+    background-color: rgba(7, 19, 36, 0.08);
+    border-radius: 999px;
+}
+
+.progress-bar.bg-primary {
+    background-color: var(--rivora-lime) !important;
+}
+
+a {
+    color: var(--rivora-navy);
+}
+
+a:hover {
+    color: #4C7A00;
+}
+
+/* =========================================================
+   Footer corporativo
+   ========================================================= */
+.rivora-footer {
+    background: linear-gradient(90deg, var(--rivora-navy-dark) 0%, var(--rivora-navy) 100%);
+    border-top: 3px solid var(--rivora-lime);
+}
+
+.rivora-footer-tagline {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rivora-lime);
+}
+
+/* Titulos de tarjetas con cabeceras claras */
+.card-header.bg-warning h1, .card-header.bg-warning h2, .card-header.bg-warning h3,
+.card-header.bg-warning h4, .card-header.bg-warning h5, .card-header.bg-warning h6 {
+    color: var(--rivora-navy-dark);
+}
+
+/* =========================================================
+   Landing page - Hero y bloques de presentacion
+   ========================================================= */
+.rivora-hero {
+    background: linear-gradient(135deg, var(--rivora-navy-dark) 0%, var(--rivora-navy) 100%);
+    border-bottom: 3px solid var(--rivora-lime);
+    box-shadow: 0 16px 40px rgba(7, 19, 36, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.rivora-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(140, 230, 0, 0.14), transparent 45%);
+    pointer-events: none;
+}
+
+.rivora-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.rivora-hero-logo {
+    width: 104px;
+    height: 104px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 2px solid rgba(140, 230, 0, 0.65);
+    background-color: var(--rivora-navy-dark);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.rivora-hero h1,
+.rivora-hero h2,
+.rivora-hero h3 {
+    color: var(--rivora-white) !important;
+    letter-spacing: 0.08em;
+}
+
+.rivora-hero-slogan {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rivora-lime);
+    margin-bottom: 0.75rem;
+}
+
+.rivora-hero-text {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.rivora-hero .btn-outline-light {
+    --bs-btn-hover-color: var(--rivora-navy-dark);
+    --bs-btn-hover-bg: var(--rivora-white);
+    --bs-btn-hover-border-color: var(--rivora-white);
+    --bs-btn-active-color: var(--rivora-navy-dark);
+    --bs-btn-active-bg: var(--rivora-lime);
+    --bs-btn-active-border-color: var(--rivora-lime);
+    font-weight: 600;
+}
+
+.rivora-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background-color: rgba(140, 230, 0, 0.16);
+    color: var(--rivora-navy-dark);
+    border: 1px solid rgba(140, 230, 0, 0.45);
+}
+
+.rivora-activity {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F7FAF0 100%);
+    border-left: 4px solid var(--rivora-lime) !important;
+}
+
+.rivora-activity-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.rivora-activity-number {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rivora-navy-dark);
+}
+
+.rivora-activity-label {
+    font-size: 0.82rem;
+    color: #5A6675;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.rivora-activity-link {
+    color: var(--rivora-navy);
+}
+
+.rivora-activity-link:hover {
+    color: #4C7A00;
+}
+
+.rivora-map-small {
+    height: 280px;
+    max-height: 280px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+

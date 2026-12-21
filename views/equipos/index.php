@@ -19,17 +19,17 @@ $badgeEstado = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Equipos - RIVORA</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php require_once __DIR__ . '/../layouts/head_assets.php'; ?>
 </head>
 <body class="bg-light">
+
+<?php require_once __DIR__ . '/../layouts/navbar.php'; ?>
 
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h3 mb-0">Equipos registrados</h1>
         <div>
-            <a href="/rivora/index.php" class="btn btn-outline-secondary me-2">Volver al inicio</a>
             <a href="/rivora/views/equipos/crear.php" class="btn btn-primary">+ Nuevo Equipo</a>
-            <a href="/rivora/logout.php" class="btn btn-outline-danger ms-2">Cerrar sesión</a>
         </div>
     </div>
 
