@@ -40,10 +40,10 @@
                             <a class="nav-link" href="#">Ligas</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Estadísticas</a>
+                            <a class="nav-link" href="/rivora/views/estadisticas/index.php">Estadísticas</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Contacto</a>
+                            <a class="nav-link" href="/rivora/views/contacto/index.php">Contacto</a>
                         </li>
                         <li class="nav-item ms-lg-3 d-flex align-items-center">
                             <?php if (isset($_SESSION['user_id'])): ?>
