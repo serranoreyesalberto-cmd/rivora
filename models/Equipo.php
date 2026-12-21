@@ -14,6 +14,17 @@ class Equipo {
         return $stmt->fetchAll();
     }
 
+    public function obtenerTodosConDelegado() {
+        $sql = "SELECT e.*,
+                       CONCAT(u.nombre, ' ', u.apellidos) AS nombre_delegado,
+                       u.email AS email_delegado
+                FROM equipos e
+                LEFT JOIN usuarios u ON u.id_usuario = e.id_delegado
+                ORDER BY e.nombre_equipo ASC";
+        $stmt = $this->db->query($sql);
+        return $stmt->fetchAll();
+    }
+
     public function obtenerPorId($id) {
         $sql = "SELECT * FROM equipos WHERE id_equipo = :id LIMIT 1";
         $stmt = $this->db->prepare($sql);
@@ -45,6 +56,20 @@ class Equipo {
             ':delegado' => $id_delegado,
             ':estado' => $estado_inscripcion,
             ':escudo' => $escudo_url
+        ]);
+    }
+
+    public function cambiarEstado($id_equipo, $estado_inscripcion) {
+        $estadosPermitidos = ['PENDIENTE', 'APROBADO', 'RECHAZADO'];
+        if (!in_array($estado_inscripcion, $estadosPermitidos, true)) {
+            return false;
+        }
+
+        $sql = "UPDATE equipos SET estado_inscripcion = :estado WHERE id_equipo = :id";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            ':id' => $id_equipo,
+            ':estado' => $estado_inscripcion
         ]);
     }
 

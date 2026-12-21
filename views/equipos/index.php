@@ -5,7 +5,13 @@ require_once __DIR__ . '/../../models/Equipo.php';
 requerirLogin();
 
 $equipoModel = new Equipo();
-$equipos = $equipoModel->obtenerTodos();
+$equipos = $equipoModel->obtenerTodosConDelegado();
+
+$badgeEstado = [
+    'APROBADO' => 'success',
+    'PENDIENTE' => 'warning text-dark',
+    'RECHAZADO' => 'danger'
+];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -53,6 +59,7 @@ $equipos = $equipoModel->obtenerTodos();
             <option value="">Filtrar por estado (Todos)</option>
             <option value="PENDIENTE">Pendiente</option>
             <option value="APROBADO">Aprobado</option>
+            <option value="RECHAZADO">Rechazado</option>
         </select>
     </div>
 </div>
@@ -68,6 +75,7 @@ $equipos = $equipoModel->obtenerTodos();
                             <th>ID</th>
                             <th>Escudo</th>
                             <th>Nombre del Equipo</th>
+                            <th>Delegado</th>
                             <th>Equipación</th>
                             <th>Teléfono Alt.</th>
                             <th>Estado</th>
@@ -82,7 +90,7 @@ $equipos = $equipoModel->obtenerTodos();
                     <tbody>
                     <?php if (empty($equipos)): ?>
                         <tr>
-                            <td colspan="<?= esAdmin() ? 8 : 7 ?>" class="text-center py-4 text-muted">
+                            <td colspan="<?= esAdmin() ? 9 : 8 ?>" class="text-center py-4 text-muted">
                                 No hay equipos registrados todavía.
                             </td>
                         </tr>
@@ -94,7 +102,7 @@ $equipos = $equipoModel->obtenerTodos();
 
                                 <td><?= htmlspecialchars($equipo['id_equipo']) ?></td>
                                 <td>
-                                    <?php if (!empty($equipo['escudo_url'])): ?>
+                                    <?php if (!empty($equipo['escudo_url']) && $equipo['escudo_url'] !== 'default.png'): ?>
                                         <img src="<?= htmlspecialchars($equipo['escudo_url']); ?>" 
                                             alt="Escudo de <?= htmlspecialchars($equipo['nombre_equipo']); ?>" 
                                             style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
@@ -103,25 +111,44 @@ $equipos = $equipoModel->obtenerTodos();
                                     <?php endif; ?>
                                 </td>
                                 <td class="fw-semibold"><?= htmlspecialchars($equipo['nombre_equipo']) ?></td>
+                                <td>
+                                    <div class="fw-semibold"><?= htmlspecialchars($equipo['nombre_delegado'] ?? 'Sin asignar'); ?></div>
+                                    <?php if (!empty($equipo['email_delegado'])): ?>
+                                        <div class="text-muted small"><?= htmlspecialchars($equipo['email_delegado']); ?></div>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?= htmlspecialchars($equipo['color_equipacion'] ?? '-') ?></td>
                                 <td><?= htmlspecialchars($equipo['telefono_contacto_alt'] ?? '-') ?></td>
                                 <td>
-                                    <span class="badge bg-<?= $equipo['estado_inscripcion'] === 'APROBADO' ? 'success' : 'warning text-dark' ?>">
+                                    <span class="badge bg-<?= $badgeEstado[$equipo['estado_inscripcion']] ?? 'secondary' ?>">
                                         <?= htmlspecialchars($equipo['estado_inscripcion']) ?>
                                     </span>
                                 </td>
                                 <td><?= htmlspecialchars($equipo['id_torneo']) ?></td>
 
                                 <?php if (esAdmin()): ?>
-                                    <td class="text-end">
-                                        <?php if ($equipo['estado_inscripcion'] === 'PENDIENTE'): ?>
-                                            <a href="/rivora/controllers/EquipoController.php?action=aprobar&id=<?= $equipo['id_equipo'] ?>" 
-                                                class="btn btn-sm btn-success">Aprobar</a>
+                                    <td class="text-end text-nowrap">
+                                        <?php if (in_array($equipo['estado_inscripcion'], ['PENDIENTE', 'RECHAZADO'], true)): ?>
+                                            <form action="/rivora/controllers/EquipoController.php" method="POST" class="d-inline">
+                                                <input type="hidden" name="action" value="aprobar">
+                                                <input type="hidden" name="id_equipo" value="<?= $equipo['id_equipo'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-success">Aprobar</button>
+                                            </form>
                                         <?php endif; ?>
+
+                                        <?php if (in_array($equipo['estado_inscripcion'], ['PENDIENTE', 'APROBADO'], true)): ?>
+                                            <form action="/rivora/controllers/EquipoController.php" method="POST" class="d-inline"
+                                                onsubmit="return confirm('¿Seguro que quieres rechazar el equipo <?= htmlspecialchars(addslashes($equipo['nombre_equipo'])) ?>?');">
+                                                <input type="hidden" name="action" value="rechazar">
+                                                <input type="hidden" name="id_equipo" value="<?= $equipo['id_equipo'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-danger">Rechazar</button>
+                                            </form>
+                                        <?php endif; ?>
+
                                         <a href="/rivora/views/equipos/editar.php?id=<?= $equipo['id_equipo'] ?>" 
                                             class="btn btn-sm btn-warning">Editar</a>
                                         <a href="/rivora/controllers/EquipoController.php?action=eliminar&id=<?= $equipo['id_equipo'] ?>" 
-                                            class="btn btn-sm btn-danger"
+                                            class="btn btn-sm btn-outline-danger"
                                             onclick="return confirm('¿Seguro que quieres eliminar el equipo <?= htmlspecialchars(addslashes($equipo['nombre_equipo'])) ?>?');">
                                             Eliminar
                                         </a>

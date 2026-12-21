@@ -7,6 +7,46 @@ requerirLogin();
 
 $equipoModel = new Equipo();
 
+// APROBAR / RECHAZAR EQUIPO (por POST, solo ADMIN)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['action'] ?? '', ['aprobar', 'rechazar'], true)) {
+    requerirRol(['ADMIN']);
+
+    $action = $_POST['action'];
+    $id_equipo = (int) ($_POST['id_equipo'] ?? 0);
+    $equipo = $id_equipo > 0 ? $equipoModel->obtenerPorId($id_equipo) : false;
+
+    if (!$equipo) {
+        $_SESSION['error_equipo'] = "El equipo indicado no existe.";
+        header("Location: /rivora/views/equipos/index.php");
+        exit();
+    }
+
+    $nuevo_estado = $action === 'aprobar' ? 'APROBADO' : 'RECHAZADO';
+
+    if ($nuevo_estado === 'APROBADO' && !in_array($equipo['estado_inscripcion'], ['PENDIENTE', 'RECHAZADO'], true)) {
+        $_SESSION['error_equipo'] = "El equipo ya está aprobado.";
+        header("Location: /rivora/views/equipos/index.php");
+        exit();
+    }
+
+    if ($nuevo_estado === 'RECHAZADO' && !in_array($equipo['estado_inscripcion'], ['PENDIENTE', 'APROBADO'], true)) {
+        $_SESSION['error_equipo'] = "El equipo ya está rechazado.";
+        header("Location: /rivora/views/equipos/index.php");
+        exit();
+    }
+
+    if ($equipoModel->cambiarEstado($id_equipo, $nuevo_estado)) {
+        $_SESSION['success_equipo'] = $nuevo_estado === 'APROBADO'
+            ? "Equipo aprobado correctamente."
+            : "Equipo rechazado correctamente.";
+    } else {
+        $_SESSION['error_equipo'] = "No se pudo actualizar el estado del equipo.";
+    }
+
+    header("Location: /rivora/views/equipos/index.php");
+    exit();
+}
+
 // ELIMINAR EQUIPO (por GET)
 if (isset($_GET['action']) && $_GET['action'] === 'eliminar' && isset($_GET['id'])) {
     $id = (int) $_GET['id'];
