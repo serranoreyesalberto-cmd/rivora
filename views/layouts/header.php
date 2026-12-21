@@ -34,6 +34,9 @@
                             <a class="nav-link" href="/rivora/views/partidos/index.php">Partidos</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="/rivora/views/clasificacion/index.php">Clasificación</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="#">Ligas</a>
                         </li>
                         <li class="nav-item">
